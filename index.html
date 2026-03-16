@@ -24,7 +24,9 @@
 </div>
 
 <script>
-const url = "https://valorantrank.chat/eu/%E3%82%AF%E3%83%AF%E3%83%83%E3%82%AF%E3%82%B9/qwyxx?onlyRank=true&mmrChange=true";
+const targetUrl = "https://valorantrank.chat/eu/%E3%82%AF%E3%83%AF%E3%83%83%E3%82%AF%E3%82%B9/qwyxx?onlyRank=true&mmrChange=true";
+const proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl);
+
 const rankLogo = document.getElementById("rank-logo");
 const rankText = document.getElementById("rank-text");
 
@@ -43,8 +45,11 @@ const rankMap = {
 const TIER_UUID = "03621f52-342b-cf4e-4f86-9350a49c6d04";
 
 function updateDisplay() {
-  fetch("https://corsproxy.io/?" + encodeURIComponent(url))
-    .then(res => res.text())
+  fetch(proxyUrl)
+    .then(res => {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    })
     .then(data => {
       rankText.textContent = data.trim();
 
